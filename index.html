@@ -190,6 +190,8 @@ h1{font-family:"Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft J
 .bar{height:8px;border-radius:99px;background:var(--sand);overflow:hidden;border:1px solid var(--line)}
 .bar > i{display:block;height:100%;background:var(--land);border-radius:99px}
 .pill{display:inline-block;font-size:12px;padding:2px 9px;border-radius:99px;background:var(--warm);color:#fff;margin-bottom:8px;font-weight:500}
+.pill.done{background:#2e7d32}
+.card.completed{border-color:#2e7d32;box-shadow:0 0 0 2px #2e7d32 inset}
 
 .detail{
   margin-top:16px; background:var(--card); border:1px solid var(--line);
@@ -351,8 +353,8 @@ const projects = [
     note:"招標公告已完成，工作表排定 9/29 開標。",
     milestones:[["2026-09-14","招標公告完成"],["2026-09-29","預定開標"],["2027-03-24","預定完成付款作業"]],
     pos:[150,110], r:54 },
-  { name:"共融遊具改建工程", short:"共融遊具", kind:"play", pct:62.5, done:10, total:16, status:"施工階段",
-    note:"廠商提送三書已完成，工程於 8/17 開工並持續施工。",
+  { name:"共融遊具改建工程", short:"共融遊具", kind:"play", pct:100.0, done:16, total:16, status:"已完工",
+    note:"工程已完工。廠商提送三書已完成，工程於 8/17 開工，完工照片將陸續補上。",
     milestones:[["2026-08-17","正式開工"],["2026-10-15","預定竣工確認"],["2026-10-30","預定完成付款作業"]],
     pos:[-150,110], r:50 }  ,
   { name:"交通車廊道鋼構工程", short:"交通車廊道鋼構", kind:"corridor", pct:5.9, done:1, total:17, status:"進行中",
@@ -749,6 +751,7 @@ const PROJECT_PHOTOS = {
     {src:"https://hsiang0422-star.github.io/tnmr-115-project-progress/photos/gf-20261107-3.jpg",date:"2026/11/07",caption:"牆面及水龍頭"},
     {src:"https://hsiang0422-star.github.io/tnmr-115-project-progress/photos/gf-20261107-4.jpg",date:"2026/11/07",caption:"地坪抹平施工中"}
   ],
+  // 完工照片：拍好後請把照片放入 assets 資料夾，並追加到此清單最前面
   play:[
     {src:"https://hsiang0422-star.github.io/tnmr-115-project-progress/photos/pe-20261124-1.jpg",date:"2026/11/24",caption:"遊具區整體現況"},
     {src:"https://hsiang0422-star.github.io/tnmr-115-project-progress/photos/pe-20261124-2.jpg",date:"2026/11/24",caption:"無障礙坡道與遊具設施"},
@@ -799,7 +802,7 @@ function renderDetail(){
   }
   const p = projects[active];
   // fixed header: title, status and the Gantt legend icons
-  titleEl.innerHTML = `<span class="pill">${p.status}</span><h2>${p.name}</h2>`;
+  titleEl.innerHTML = `<span class="pill${p.status==="已完工"?" done":""}">${p.status}</span><h2>${p.name}</h2>`;
   legendEl.innerHTML = ganttLegend();
   const items = p.milestones.map(([d, label]) => {
     const past = d < TODAY;
@@ -876,7 +879,7 @@ const hasGL = (() => { try { const c = document.createElement("canvas"); return 
 if (typeof THREE === "undefined" || !hasGL){
   stage.innerHTML = '<p class="fallback">3D 畫面無法在此瀏覽器載入，請點選下方工程查看進度。</p>' +
     '<div class="cards" style="margin:12px">' + projects.map((p, i) =>
-      `<button class="card" type="button" data-i="${i}"><span class="pill">${p.status}</span><p class="name">${p.name}</p><p class="meta">${p.pct.toFixed(1)}%</p></button>`
+      `<button class="card${p.status==="已完工"?" completed":""}" type="button" data-i="${i}"><span class="pill${p.status==="已完工"?" done":""}">${p.status}</span><p class="name">${p.name}</p><p class="meta">${p.pct.toFixed(1)}%</p></button>`
     ).join("") + '</div>';
   stage.addEventListener("click", e => {
     const b = e.target.closest("[data-i]");
